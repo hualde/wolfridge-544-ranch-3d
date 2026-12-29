@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111820'/%3E%3Cpath d='M8 46L26 20l10 14 7-9 13 21H8z' fill='%23eab95c'/%3E%3C/svg%3E" />
+    <title>Wolfridge 544 Ranch · Interactive 3D Terrain</title>
+    <meta
+      name="description"
+      content="Interactive 3D terrain of Wolfridge 544 Ranch: 544.68± acres of rolling Hill Country pasture, live oaks and creek bottom on Wolfridge Road near Killeen in Bell County, Texas. $10,621,260 · Texas Ranch Brokers."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script data-goatcounter="https://3dmapshualde.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script type="module" crossorigin src="./assets/index-B4JTZqJu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CQ2UvoZY.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- 3D WebGPU Canvas Host -->
+      <div id="viewport" aria-label="Interactive 3D map of Wolfridge 544 Ranch near Killeen, Texas"></div>
+
+      <!-- Projected 3D Spatial Labels Layer -->
+      <div id="labels-layer" aria-hidden="true"></div>
+
+      <!-- Loading Splash -->
+      <div id="loading-overlay">
+        <div class="loading-card">
+          <div class="loading-eyebrow">TEXAS RANCH BROKERS · 3D TERRAIN</div>
+          <h1 class="loading-title">Wolfridge 544 Ranch</h1>
+          <p class="loading-sub">Bell County, Texas · $10,621,260</p>
+          <div class="loading-bar">
+            <div id="loading-progress" class="loading-bar-fill"></div>
+          </div>
+          <div id="loading-status" class="loading-status">Initializing WebGPU terrain engine…</div>
+        </div>
+      </div>
+
+      <!-- Drag & Drop Fullscreen Overlay -->
+      <div id="drop-overlay" class="hidden">
+        <div class="drop-frame">
+          <div class="drop-icon">⬡</div>
+          <div class="drop-title">Drop GIS File to Drape in 3D</div>
+          <div class="drop-sub">Supports GeoJSON, KML, and GPX boundaries, trails &amp; waypoints</div>
+        </div>
+      </div>
+
+      <!-- Top-Left Property Title Card -->
+      <header class="hud-title-card">
+        <div class="title-row">
+          <div>
+            <h1 class="property-name">Wolfridge 544 Ranch</h1>
+            <div class="property-meta">Bell County, Texas · $10,621,260</div>
+          </div>
+        </div>
+        <dl class="title-stats">
+          <div><dt>Acres</dt><dd>544.68±</dd></div>
+          <div><dt>Creek</dt><dd>0.7 mi</dd></div>
+          <div><dt>Ponds</dt><dd>3</dd></div>
+          <div><dt>Elevation</dt><dd>756–954 ft</dd></div>
+        </dl>
+        <div class="title-badges">
+          <span id="backend-badge" class="badge badge-gpu">WebGPU</span>
+          <span class="badge">USGS lidar · Nov 2024 imagery</span>
+          <a
+            class="badge badge-link"
+            href="https://www.txranchbrokers.com/property/wolfridge-544-ranch"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Listing ↗
+          </a>
+        </div>
+      </header>
+
+      <!-- Top-Right Control Panel Toggle + Drawer -->
+      <aside id="control-panel" class="hud-panel">
+        <div class="panel-header">
+          <span class="panel-title">Scene &amp; Layers</span>
+          <button id="btn-toggle-panel" class="icon-btn" title="Collapse controls" aria-label="Collapse controls">
+            −
+          </button>
+        </div>
+
+        <div id="panel-body" class="panel-body">
+          <!-- Solar & Atmosphere -->
+          <section class="panel-section">
+            <div class="section-heading">Sun &amp; Atmosphere</div>
+
+            <div class="sun-presets">
+              <button class="sun-btn" data-time="7.5" data-az="95">Sunrise</button>
+              <button class="sun-btn" data-time="13" data-az="180">Midday</button>
+              <button class="sun-btn" data-time="18.2" data-az="255">Golden hour</button>
+              <button class="sun-btn" data-time="19.2" data-az="262">Sunset</button>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Solar Time</span>
+                <span id="val-solar-time" class="mono">5:30 PM</span>
+              </div>
+              <input id="ctrl-solar-time" type="range" min="6.0" max="20.5" step="0.05" value="17.5" />
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Sun Azimuth</span>
+                <span id="val-solar-azimuth" class="mono">245° WSW</span>
+              </div>
+              <input id="ctrl-solar-azimuth" type="range" min="0" max="360" step="1" value="245" />
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Atmospheric Haze</span>
+                <span id="val-haze" class="mono">6%</span>
+              </div>
+              <input id="ctrl-haze" type="range" min="0" max="100" step="1" value="6" />
+            </div>
+          </section>
+
+          <!-- Layers & Opacity -->
+          <section class="panel-section">
+            <div class="section-heading">Layers &amp; Opacity</div>
+
+            <div class="layer-control">
+              <div class="control-label">
+                <span>Aerial Imagery (2024)</span>
+                <span id="val-ortho" class="mono">100%</span>
+              </div>
+              <input id="ctrl-ortho" type="range" min="0" max="100" step="1" value="100" />
+            </div>
+
+            <div class="layer-control">
+              <div class="layer-head">
+                <label class="toggle-label">
+                  <input id="chk-parcel" type="checkbox" checked />
+                  <span class="swatch swatch-gold"></span>
+                  <span>Ranch Boundary</span>
+                </label>
+                <span id="val-parcel" class="mono">95%</span>
+              </div>
+              <input id="ctrl-parcel" type="range" min="0" max="100" step="1" value="95" />
+            </div>
+
+            <div class="layer-control">
+              <div class="layer-head">
+                <label class="toggle-label">
+                  <input id="chk-forest" type="checkbox" checked />
+                  <span class="swatch swatch-pine"></span>
+                  <span>Trees &amp; Rock</span>
+                </label>
+                <span id="val-forest" class="mono">100%</span>
+              </div>
+              <input id="ctrl-forest" type="range" min="0" max="100" step="1" value="100" />
+            </div>
+
+            <div class="chip-toggles">
+              <label class="chip-toggle">
+                <input id="chk-hydro" type="checkbox" checked />
+                <span>Water</span>
+              </label>
+              <label class="chip-toggle">
+                <input id="chk-roads" type="checkbox" checked />
+                <span>Roads</span>
+              </label>
+              <label class="chip-toggle">
+                <input id="chk-labels" type="checkbox" checked />
+                <span>Labels</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Custom GIS Drop Zone -->
+          <section class="panel-section">
+            <div class="section-heading">Custom GIS Overlay</div>
+            <label class="upload-zone" for="gis-file-input">
+              <input id="gis-file-input" type="file" accept=".geojson,.json,.kml,.gpx" multiple hidden />
+              <span class="upload-title">Drop KML / GeoJSON / GPX</span>
+              <span class="upload-sub">or click to browse local survey files</span>
+            </label>
+            <div id="user-layers-list" class="user-layers-list"></div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- Bottom-Left Terrain Click Inspector -->
+      <section id="inspector-card" class="hud-inspector hidden" aria-live="polite">
+        <div class="inspector-header">
+          <div>
+            <div class="inspector-eyebrow">TERRAIN INSPECTOR</div>
+            <div id="ins-land-status" class="inspector-land">Wolfridge 544 Ranch</div>
+          </div>
+          <button id="btn-close-inspector" class="icon-btn" title="Close inspector" aria-label="Close inspector">
+            ×
+          </button>
+        </div>
+        <div id="ins-parcel-detail" class="inspector-detail"></div>
+
+        <div class="inspector-grid">
+          <div class="metric">
+            <div class="metric-label">Elevation</div>
+            <div id="ins-elev" class="metric-value mono">—</div>
+            <div id="ins-elev-sub" class="metric-sub">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Slope Grade</div>
+            <div id="ins-slope" class="metric-value mono">—</div>
+            <div id="ins-slope-sub" class="metric-sub">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Solar Aspect</div>
+            <div id="ins-aspect" class="metric-value mono">—</div>
+            <div id="ins-aspect-sub" class="metric-sub">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Canopy / Habitat</div>
+            <div id="ins-veg" class="metric-value mono">—</div>
+            <div id="ins-veg-sub" class="metric-sub">—</div>
+          </div>
+        </div>
+
+        <div id="ins-coords" class="inspector-coords mono">—</div>
+      </section>
+
+      <!-- Subtle Click Hint Pill (dismissed once user inspects terrain) -->
+      <div id="inspect-hint" class="hud-hint">
+        <span class="hint-dot"></span>
+        <span>Click terrain to inspect elevation, slope &amp; habitat</span>
+      </div>
+
+      <div id="preset-caption" class="preset-caption" aria-live="polite"></div>
+
+      <!-- Bottom-Center Camera Presets -->
+      <nav class="hud-presets" aria-label="Camera viewpoints">
+        <button class="preset-btn active" data-preset="overview">Overview</button>
+        <button class="preset-btn" data-preset="ridge">Ridge Views</button>
+        <button class="preset-btn" data-preset="pasture">Rolling Pasture</button>
+        <button class="preset-btn" data-preset="creek">Glover Branch</button>
+        <button class="preset-btn" data-preset="draws">Wooded Draws</button>
+        <button class="preset-btn" data-preset="access">Ranch Entrance</button>
+      </nav>
+
+      <!-- Discreet Broker Footer -->
+      <footer class="hud-footer">
+        <span>Listed by Drew Colvin and Mike Bacon, Texas Ranch Brokers · Approximate boundary from two BellCAD parcels, not a survey · Ponds at October 2018 level</span>
+        <span class="footer-sep">·</span>
+        <span class="footer-sources">© OpenStreetMap contributors · USGS lidar, NHD · USDA NAIP · Meta / WRI · Copernicus · FEMA</span>
+      </footer>
+
+      <!-- Toast Notification -->
+      <div id="toast" class="toast hidden"></div>
+    </div>
+
+  </body>
+</html>

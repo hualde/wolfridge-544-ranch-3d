@@ -1,0 +1,198 @@
+{
+ "property": {
+  "name": "Wolfridge 544 Ranch",
+  "acres": 544.68,
+  "price": "$10,621,260",
+  "county": "Bell County, Texas",
+  "brokerage": "Texas Ranch Brokers",
+  "listingUrl": "https://www.txranchbrokers.com/property/wolfridge-544-ranch",
+  "elevationRangeFt": [
+   756,
+   954
+  ],
+  "creekMiles": 0.68,
+  "pondsMapped": 3,
+  "gisAcres": 545,
+  "parcelsCount": 2
+ },
+ "origin": {
+  "lon": -97.8212,
+  "lat": 30.96348,
+  "mPerDegLon": 95540.71364733,
+  "mPerDegLat": 110869.50358485545,
+  "baseElevationM": 230.55
+ },
+ "inner": {
+  "minE": -4032.0,
+  "maxE": 4032.0,
+  "minN": -4032.0,
+  "maxN": 4032.0,
+  "nx": 1345,
+  "nz": 1345,
+  "step": 6.0,
+  "minElevM": 204.1263427734375,
+  "maxElevM": 309.1669006347656
+ },
+ "outer": {
+  "minE": -40320.0,
+  "maxE": 40320.0,
+  "minN": -40320.0,
+  "maxN": 40320.0,
+  "nx": 1121,
+  "nz": 1121,
+  "step": 72.0,
+  "minElevM": 128.40374755859375,
+  "maxElevM": 466.93841552734375,
+  "holeCol0": 504,
+  "holeCol1": 616,
+  "holeRow0": 504,
+  "holeRow1": 616
+ },
+ "insets": [
+  {
+   "e": -90.0,
+   "n": -290.0,
+   "half": 900.0
+  },
+  {
+   "e": -90.0,
+   "n": 1510.0,
+   "half": 900.0
+  }
+ ],
+ "chm": {
+  "nx": 806,
+  "nz": 806,
+  "maxHeightM": 25.5
+ },
+ "trees": {
+  "heightScale": 1.0,
+  "coreScale": 0.32,
+  "panoramaScale": 1.0
+ },
+ "stats": {
+  "treeCount": 344485,
+  "hydroSegments": 255,
+  "roadsCount": 1217,
+  "buildingsCount": 882
+ },
+ "qualityAudit": {
+  "totalPlants": 344485,
+  "totalTrees": 332687,
+  "onRanchTrees": 65539,
+  "onRanchShrubs": 643,
+  "onRanchRocks": 4735,
+  "crownsDetected": 637849,
+  "nativeShrub": 2986,
+  "liveOak": 124553,
+  "redOakPostOak": 21998,
+  "asheJuniper": 131724,
+  "cedarElm": 48561,
+  "rock": 8812,
+  "creeksideElmPecanHackberry": 5851,
+  "crownsTouchingRiver": 0,
+  "crownsTouchingCreeks": 0,
+  "crownsTouchingDraws": 0,
+  "crownsTouchingPondsAndReservoirs": 0,
+  "crownsTouchingRoofs": 0,
+  "ranchPondsChecked": 3,
+  "waterPolygonsChecked": 242,
+  "streamSegmentsChecked": 255,
+  "roofsChecked": 37474
+ },
+ "anchors": {
+  "highPoint": [
+   240.0,
+   -1148.0
+  ],
+  "entrance": [
+   -905.0,
+   -228.0
+  ],
+  "pad": [
+   722.0,
+   -407.0
+  ],
+  "river": [
+   31.5,
+   2258.5
+  ],
+  "highway": [
+   3615.2,
+   -475.6
+  ],
+  "wolfridge": [
+   -972.4,
+   329.4
+  ],
+  "hiRidge": [
+   753.2,
+   827.6
+  ],
+  "maxdale": [
+   -1374.1,
+   2929.8
+  ],
+  "ponds": [
+   [
+    176.4,
+    -99.1
+   ],
+   [
+    299.2,
+    429.8
+   ],
+   [
+    262.3,
+    825.0
+   ]
+  ],
+  "creek": [
+   [
+    -722.2,
+    335.8
+   ],
+   [
+    -812.1,
+    -60.5
+   ],
+   [
+    -688.1,
+    663.5
+   ],
+   [
+    -654.0,
+    990.0
+   ]
+  ],
+  "draws": [
+   [
+    559.3,
+    -799.5
+   ],
+   [
+    314.5,
+    640.5
+   ],
+   [
+    -444.9,
+    485.1
+   ],
+   [
+    -577.3,
+    -26.0
+   ]
+  ]
+ },
+ "sources": [
+  "USGS 3DEP lidar, Bell, Burnet and McLennan counties, 2011 (gridded to 1 m here)",
+  "USDA NAIP November 2024 and October 2018, 4-band, 0.6 m",
+  "Meta / WRI canopy height model v2",
+  "Copernicus Sentinel-2, January 2024",
+  "USGS NHD, re-traced on lidar",
+  "Bell County Appraisal District parcels 36241 and 508202",
+  "FEMA / ORNL USA Structures",
+  "USGS GNIS",
+  "OpenStreetMap"
+ ]
+}
